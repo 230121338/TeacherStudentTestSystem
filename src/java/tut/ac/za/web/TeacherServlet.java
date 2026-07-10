@@ -18,16 +18,23 @@ public class TeacherServlet extends HttpServlet {
         
         String url = "teacher_ans_outcome.jsp" ;
         
-        Character tq1 = (request.getParameter("tq1")).charAt(0);
-        Character tq2 = (request.getParameter("tq2")).charAt(0);
-        Character tq3 = (request.getParameter("tq3")).charAt(0);
-        Character tq4 = (request.getParameter("tq4")).charAt(0);
+        String a1 = request.getParameter("tq1");
+        String a2 = request.getParameter("tq2");
+        String a3 = request.getParameter("tq3");
+        String a4 = request.getParameter("tq4");
         
-        if(!(Character.isLowerCase(tq1) && Character.isLowerCase(tq2) &&
-             Character.isLowerCase(tq3) && Character.isLowerCase(tq4))) {
+        if(!isLowerCaseLetter(a1) || !isLowerCaseLetter(a2)
+                || !isLowerCaseLetter(a3) || !isLowerCaseLetter(a4)) {
             
-                  url = "error.jsp";
-         }
+            RequestDispatcher err = request.getRequestDispatcher("error.jsp");
+            err.forward(request, response);
+            return;
+        }
+        
+        Character tq1 = a1.charAt(0);
+        Character tq2 = a2.charAt(0);
+        Character tq3 = a3.charAt(0);
+        Character tq4 = a4.charAt(0);
 
         
         ServletContext context = getServletContext();
@@ -43,5 +50,10 @@ public class TeacherServlet extends HttpServlet {
         
         RequestDispatcher disp = request.getRequestDispatcher(url);
         disp.forward(request, response);
+    }
+
+    private boolean isLowerCaseLetter(String value) {
+        
+        return value != null && value.matches("[a-z]");
     }
 }

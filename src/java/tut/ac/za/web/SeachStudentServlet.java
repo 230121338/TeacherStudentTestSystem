@@ -22,18 +22,19 @@ public class SeachStudentServlet extends HttpServlet {
             throws ServletException, IOException {
         
         String name = request.getParameter("name");
-        String url = "seachstudent_outcome.jsp";
-        
-        if(name == null && !name.matches("[a-zA-Z]+")){
-            
-            url = "seach_error.jsp";
+
+        if(name == null || !name.matches("[a-zA-Z]+")){
+
+            RequestDispatcher disp = request.getRequestDispatcher("seach_error.jsp");
+            disp.forward(request, response);
+            return;
         }
-        
+
         List<Student> list = sfl.seachStudent(name);
-        
+
         request.setAttribute("list", list);
-        
-        RequestDispatcher disp = request.getRequestDispatcher(url);
+
+        RequestDispatcher disp = request.getRequestDispatcher("seachstudent_outcome.jsp");
         disp.forward(request, response);
     }
 }

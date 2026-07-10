@@ -8,6 +8,27 @@
 <%@page import="java.util.List"%>
 <%@page import="tut.ac.za.entities.Student"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%!
+    private static String esc(Object value) {
+        if (value == null) {
+            return "";
+        }
+        String s = value.toString();
+        StringBuilder b = new StringBuilder(s.length());
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            switch (c) {
+                case '&': b.append("&amp;"); break;
+                case '<': b.append("&lt;"); break;
+                case '>': b.append("&gt;"); break;
+                case '"': b.append("&quot;"); break;
+                case '\'': b.append("&#39;"); break;
+                default: b.append(c);
+            }
+        }
+        return b.toString();
+    }
+%>
 <!DOCTYPE html>
 <html>
     <head>
@@ -117,8 +138,8 @@
              %>
              
              -----------------------------------------------------<br>
-             Name : <b><%= name %></b><br>
-             Results : <b><%= results %></b><br>
+             Name : <b><%= esc(name) %></b><br>
+             Results : <b><%= esc(results) %></b><br>
              Marks : <b><%= marks %></b><br>
              Percentage : <b><%= perc %></b><br>
              Question 1 : <b><%= q1 %></b><br>

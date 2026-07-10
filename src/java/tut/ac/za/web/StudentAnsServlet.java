@@ -24,16 +24,25 @@ public class StudentAnsServlet extends HttpServlet {
         
         String url  = "results_outcome.jsp" ;
         
-        Character sq1 = (request.getParameter("sq1")).charAt(0);
-        Character sq2 = (request.getParameter("sq2")).charAt(0);
-        Character sq3 = (request.getParameter("sq3")).charAt(0);
-        Character sq4 = (request.getParameter("sq4")).charAt(0);
         String name = request.getParameter("name");
+        String a1 = request.getParameter("sq1");
+        String a2 = request.getParameter("sq2");
+        String a3 = request.getParameter("sq3");
+        String a4 = request.getParameter("sq4");
         
-        if(name == null){
+        if(name == null || !name.matches("[a-zA-Z ]{1,50}")
+                || !isSingleLetter(a1) || !isSingleLetter(a2)
+                || !isSingleLetter(a3) || !isSingleLetter(a4)){
             
-            url = "error_name.jsp" ;
+            RequestDispatcher err = request.getRequestDispatcher("error_name.jsp");
+            err.forward(request, response);
+            return;
         }
+        
+        Character sq1 = a1.charAt(0);
+        Character sq2 = a2.charAt(0);
+        Character sq3 = a3.charAt(0);
+        Character sq4 = a4.charAt(0);
         
         ServletContext context = getServletContext();
         Character tq1 = (Character) context.getAttribute("tq1");
@@ -88,6 +97,11 @@ public class StudentAnsServlet extends HttpServlet {
         
         RequestDispatcher dis = request.getRequestDispatcher(url);
         dis.forward(request, response);
+    }
+
+    private boolean isSingleLetter(String value) {
+        
+        return value != null && value.matches("[a-zA-Z]");
     }
 
     private Student createStudent(String name, String results, Double number, Double per, Character sq1, Character sq2, Character sq3, Character sq4) {
