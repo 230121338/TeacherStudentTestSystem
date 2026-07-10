@@ -2,7 +2,6 @@
 package tut.ac.za.web;
 
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.List;
 import javax.ejb.EJB;
 import javax.servlet.RequestDispatcher;
@@ -20,13 +19,18 @@ public class FailedStudentServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         String url = "failedstudent_outcome.jsp";
-        
-        List<Student> list = sfl.failStudents();
-        
+
+        List<Student> list;
+        try {
+            list = sfl.failStudents();
+        } catch (RuntimeException ex) {
+            throw new ServletException("Unable to load the students who failed.", ex);
+        }
+
         request.setAttribute("list", list);
-        
+
         RequestDispatcher disp = request.getRequestDispatcher(url);
         disp.forward(request, response);
     }

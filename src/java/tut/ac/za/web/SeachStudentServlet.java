@@ -2,7 +2,6 @@
 package tut.ac.za.web;
 
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.List;
 import javax.ejb.EJB;
 import javax.servlet.RequestDispatcher;
@@ -20,20 +19,24 @@ public class SeachStudentServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         String name = request.getParameter("name");
-        String url = "seachstudent_outcome.jsp";
-        
-        if(name == null && !name.matches("[a-zA-Z]+")){
-            
-            url = "seach_error.jsp";
+        if (name == null || !name.matches("[a-zA-Z]+")) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            request.getRequestDispatcher("seach_error.jsp").forward(request, response);
+            return;
         }
-        
-        List<Student> list = sfl.seachStudent(name);
-        
+
+        List<Student> list;
+        try {
+            list = sfl.seachStudent(name);
+        } catch (RuntimeException ex) {
+            throw new ServletException("Unable to search for the student.", ex);
+        }
+
         request.setAttribute("list", list);
-        
-        RequestDispatcher disp = request.getRequestDispatcher(url);
+
+        RequestDispatcher disp = request.getRequestDispatcher("seachstudent_outcome.jsp");
         disp.forward(request, response);
     }
 }

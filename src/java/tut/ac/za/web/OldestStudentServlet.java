@@ -2,7 +2,6 @@
 package tut.ac.za.web;
 
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.List;
 import javax.ejb.EJB;
 import javax.servlet.RequestDispatcher;
@@ -20,12 +19,17 @@ public class OldestStudentServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
-        List<Student> list = sfl.oldestStudent();
+
+        List<Student> list;
+        try {
+            list = sfl.oldestStudent();
+        } catch (RuntimeException ex) {
+            throw new ServletException("Unable to load the oldest student.", ex);
+        }
         String url = "oldeststudent_outcome.jsp";
-        
+
         request.setAttribute("list", list);
-        
+
         RequestDispatcher disp = request.getRequestDispatcher(url);
         disp.forward(request, response);
     }
