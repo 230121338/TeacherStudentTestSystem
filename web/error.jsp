@@ -92,10 +92,11 @@
         <div class="container" >
         <h1>Error Page</h1>
         <p>
-            Please use the lower cases only:
+            Please provide one lowercase answer from a to d for every question.
         </p>
         <p>
-            Please click here <a href="teacher_test.jsp" >here</a> to go back.
+            Return to the <a href="teacher_test.jsp" >teacher test</a> or
+            <a href="student_test.jsp" >student test</a>.
         </p>
         </div>
     </body>

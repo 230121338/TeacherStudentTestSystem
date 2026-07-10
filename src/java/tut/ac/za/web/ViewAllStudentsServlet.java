@@ -2,7 +2,6 @@
 package tut.ac.za.web;
 
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.List;
 import javax.ejb.EJB;
 import javax.servlet.RequestDispatcher;
@@ -20,11 +19,16 @@ public class ViewAllStudentsServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
-        List<Student> list = sfl.findAll();
-        
+
+        List<Student> list;
+        try {
+            list = sfl.findAll();
+        } catch (RuntimeException ex) {
+            throw new ServletException("Unable to load the students.", ex);
+        }
+
         request.setAttribute("list", list);
-        
+
         RequestDispatcher disp = request.getRequestDispatcher("viewallstudents_outcome.jsp");
         disp.forward(request, response);
     }
